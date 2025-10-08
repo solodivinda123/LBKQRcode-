@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abraham L.B.K - Digital Business Card</title>
+  <!-- Font Awesome 6 Free -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <style>
+    :root {
+      --primary: #00d4ff;
+      --secondary: #ff0080;
+      --accent: #00ff88;
+      --light: #ffffff;
+      --dark: #0a0a0a;
+      --dark-glass: rgba(10, 10, 10, 0.8);
+      --gradient: linear-gradient(135deg, #00d4ff 0%, #ff0080 50%, #00ff88 100%);
+      --gradient-bg: linear-gradient(135deg, #0a0a0a 0%, #1a0a1a 50%, #0a1a0a 100%);
+      --shadow: 0 20px 60px rgba(0, 212, 255, 0.3);
+      --shadow-neon: 0 0 30px rgba(0, 212, 255, 0.8), 0 0 60px rgba(255, 0, 128, 0.4);
+      --radius: 25px;
+      --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      --glass: rgba(255, 255, 255, 0.1);
+      --glass-border: rgba(255, 255, 255, 0.2);
+      --neon-glow: 0 0 20px currentColor, 0 0 40px currentColor, 0 0 60px currentColor;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Inter', 'SF Pro Display', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background: var(--gradient-bg);
+      background-attachment: fixed;
+      padding: 20px;
+      max-width: 500px;
+      margin: 0 auto;
+      color: var(--light);
+      min-height: 100vh;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 20% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.1) 0%, transparent 50%),
+                  radial-gradient(circle at 40% 40%, rgba(0, 255, 136, 0.05) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .card {
+      background: var(--dark-glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-neon);
+      text-align: center;
+      padding: 30px;
+      position: relative;
+      z-index: 1;
+      transform-style: preserve-3d;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotateX(0deg); }
+      50% { transform: translateY(-10px) rotateX(2deg); }
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: -2px;
+      left: -2px;
+      right: -2px;
+      bottom: -2px;
+      background: var(--gradient);
+      border-radius: var(--radius);
+      z-index: -1;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+
+    .card:hover::before {
+      opacity: 1;
+    }
+
+    .profile-pic {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 25px;
+      border: 3px solid transparent;
+      background: var(--gradient);
+      background-clip: padding-box;
+      box-shadow: 0 0 40px rgba(0, 212, 255, 0.5), 
+                  0 0 80px rgba(255, 0, 128, 0.3),
+                  inset 0 0 40px rgba(0, 255, 136, 0.2);
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      filter: brightness(1.1) contrast(1.1) saturate(1.2);
+      position: relative;
+      animation: pulse 4s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 40px rgba(0, 212, 255, 0.5), 0 0 80px rgba(255, 0, 128, 0.3), inset 0 0 40px rgba(0, 255, 136, 0.2); }
+      50% { box-shadow: 0 0 60px rgba(0, 212, 255, 0.8), 0 0 120px rgba(255, 0, 128, 0.5), inset 0 0 60px rgba(0, 255, 136, 0.4); }
+    }
+
+    .profile-pic:hover {
+      transform: scale(1.08) rotateY(15deg) rotateX(5deg);
+      filter: brightness(1.2) contrast(1.2) saturate(1.4);
+      box-shadow: 0 0 80px rgba(0, 212, 255, 0.8), 
+                  0 0 160px rgba(255, 0, 128, 0.6),
+                  inset 0 0 80px rgba(0, 255, 136, 0.4);
+    }
+
+    .profile-pic::before {
+      content: '';
+      position: absolute;
+      top: -3px;
+      left: -3px;
+      right: -3px;
+      bottom: -3px;
+      background: var(--gradient);
+      border-radius: 50%;
+      z-index: -1;
+      animation: rotate 10s linear infinite;
+    }
+
+    @keyframes rotate {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .name-title {
+      background: var(--dark-glass);
+      backdrop-filter: blur(20px);
+      border: 1px solid var(--glass-border);
+      color: var(--light);
+      padding: 30px;
+      border-radius: var(--radius);
+      margin: -30px -30px 30px -30px;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .name-title::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: var(--gradient);
+      animation: shimmer 3s ease-in-out infinite;
+    }
+
+    @keyframes shimmer {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .name {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-shadow: 0 0 30px rgba(0, 212, 255, 0.5);
+      animation: textGlow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes textGlow {
+      0% { filter: brightness(1); }
+      100% { filter: brightness(1.2); }
+    }
+
+    .title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      line-height: 1.6;
+      text-transform: uppercase;
+      opacity: 0.9;
+      color: var(--accent);
+      text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+    }
+
+    .company {
+      font-size: 2rem;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin: 25px 0;
+      letter-spacing: 2px;
+      text-shadow: 0 0 30px rgba(255, 0, 128, 0.5);
+      animation: companyPulse 3s ease-in-out infinite;
+    }
+
+    @keyframes companyPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    .contact-icons {
+      display: flex;
+      justify-content: center;
+      gap: 25px;
+      margin: 20px 0;
+    }
+
+    .icon-btn {
+      width: 70px;
+      height: 70px;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      color: var(--primary);
+      font-size: 1.8rem;
+      background: var(--dark-glass);
+      backdrop-filter: blur(10px);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+      animation: iconFloat 4s ease-in-out infinite;
+    }
+
+    @keyframes iconFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .icon-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      transition: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: -1;
+    }
+
+    .icon-btn:hover::before {
+      left: 0;
+    }
+
+    .icon-btn:hover {
+      color: var(--light);
+      transform: scale(1.15) translateY(-8px) rotateY(15deg);
+      box-shadow: 0 10px 40px rgba(0, 212, 255, 0.6),
+                  0 0 30px rgba(255, 0, 128, 0.4);
+      border-color: var(--accent);
+    }
+
+    .icon-btn:nth-child(2) {
+      animation-delay: 0.5s;
+    }
+
+    .icon-btn:nth-child(3) {
+      animation-delay: 1s;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
+      padding: 18px 30px;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      margin: 20px 0;
+      width: 100%;
+      border: none;
+      outline: none;
+      text-decoration: none;
+      text-align: center;
+      font-size: 1.1rem;
+      position: relative;
+      overflow: hidden;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: var(--gradient);
+      transition: 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      z-index: -1;
+    }
+
+    .btn:hover::before {
+      left: 0;
+    }
+
+    .btn-primary {
+      background: var(--dark-glass);
+      backdrop-filter: blur(20px);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.4);
+    }
+
+    .btn-primary:hover {
+      color: var(--light);
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 10px 40px rgba(0, 212, 255, 0.6),
+                  0 0 50px rgba(255, 0, 128, 0.4);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--dark-glass);
+      backdrop-filter: blur(20px);
+      color: var(--secondary);
+      border: 2px solid var(--secondary);
+      box-shadow: 0 0 30px rgba(255, 0, 128, 0.4);
+    }
+
+    .btn-secondary:hover {
+      color: var(--light);
+      transform: translateY(-5px) scale(1.02);
+      box-shadow: 0 10px 40px rgba(255, 0, 128, 0.6),
+                  0 0 50px rgba(0, 255, 136, 0.4);
+      border-color: var(--primary);
+    }
+
+    .share-icon {
+      width: 20px;
+      height: 20px;
+      opacity: 0.8;
+    }
+
+    .social-icons {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      margin-top: 30px;
+      flex-wrap: wrap;
+    }
+
+    .social-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: var(--dark-glass);
+      backdrop-filter: blur(10px);
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      cursor: pointer;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.3);
+      position: relative;
+      overflow: hidden;
+      animation: socialFloat 5s ease-in-out infinite;
+    }
+
+    @keyframes socialFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3px); }
+    }
+
+    .social-btn::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: var(--gradient);
+      border-radius: 50%;
+      opacity: 0;
+      transition: 0.5s ease;
+      z-index: -1;
+    }
+
+    .social-btn:hover::before {
+      opacity: 1;
+    }
+
+    .social-btn:hover {
+      color: var(--light);
+      transform: scale(1.2) rotateY(20deg) rotateX(10deg);
+      box-shadow: 0 10px 40px rgba(0, 212, 255, 0.6),
+                  0 0 30px rgba(255, 0, 128, 0.4);
+      border-color: var(--accent);
+    }
+
+    .social-btn:nth-child(2) { animation-delay: 0.2s; }
+    .social-btn:nth-child(3) { animation-delay: 0.4s; }
+    .social-btn:nth-child(4) { animation-delay: 0.6s; }
+    .social-btn:nth-child(5) { animation-delay: 0.8s; }
+
+    .social-btn i {
+      font-size: 1.2rem;
+    }
+
+    /* Particle Effects */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .particle {
+      position: absolute;
+      width: 2px;
+      height: 2px;
+      background: var(--primary);
+      border-radius: 50%;
+      animation: floatParticle 20s linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0% {
+        transform: translateY(100vh) translateX(0);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100px) translateX(100px);
+        opacity: 0;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width: 480px) {
+      .name { font-size: 2rem; }
+      .company { font-size: 1.6rem; }
+      .profile-pic { width: 160px; height: 160px; }
+      .contact-icons { gap: 20px; }
+      .icon-btn { width: 60px; height: 60px; font-size: 1.6rem; }
+      .btn { padding: 15px 20px; font-size: 1rem; }
+      .social-btn { width: 55px; height: 55px; font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Particles -->
+  <div class="particles" id="particles"></div>
+  
+  <div class="card">
+    <!-- ⬇️ REPLACE WITH YOUR REAL IMAGE URL OR BASE64 ⬇️ -->
+<a href="https://ibb.co/STDrjWR">
+  <img src="abraham.jpg" alt="abraham" border="12" class="profile-pic" id="profilePic">
+</a>
+
+    <div class="name-title">
+      <h1 class="name">Abraham L.B.K</h1>
+      <p class="title">Directeur General,<br>Producteur Realisateur</p>
+    </div>
+
+    <h2 class="company">LBK PRODUCTION<br>Company</h2>
+
+    <div class="contact-icons">
+      <button class="icon-btn" aria-label="Call" onclick="callNow()">
+        <i class="fas fa-phone"></i>
+      </button>
+      <button class="icon-btn" aria-label="Message" onclick="sendMessage()">
+        <i class="fas fa-comment-dots"></i>
+      </button>
+      <button class="icon-btn" aria-label="Email" onclick="sendEmail()">
+        <i class="fas fa-envelope"></i>
+      </button>
+    </div>
+
+    <!-- NEW: Add to WhatsApp Contact -->
+    <a 
+      href="https://wa.me/243831700110" 
+      target="_blank" 
+      class="btn btn-primary" 
+      style="text-decoration:none; display:inline-block; margin-bottom:10px;"
+    >
+      <i class="fab fa-whatsapp"></i> ADD TO WHATSAPP CONTACTS
+      <i class="fas fa-share-alt share-icon"></i>
+    </a>
+
+    <button class="btn btn-secondary" onclick="scheduleMeeting()">
+      <i class="far fa-calendar-check"></i> SCHEDULE A MEETING
+      <i class="fas fa-share-alt share-icon"></i>
+    </button>
+
+    <div class="social-icons">
+      <a href="https://www.youtube.com/@lbkgrouproduction" target="_blank" class="social-btn" aria-label="YouTube">
+        <i class="fab fa-youtube"></i>
+      </a>
+      <a href="https://facebook.com" target="_blank" class="social-btn" aria-label="Facebook">
+        <i class="fab fa-facebook-f"></i>
+      </a>
+      <a href="https://twitter.com" target="_blank" class="social-btn" aria-label="Twitter">
+        <i class="fab fa-x-twitter"></i>
+      </a>
+      <a href="https://instagram.com" target="_blank" class="social-btn" aria-label="Instagram">
+        <i class="fab fa-instagram"></i>
+      </a>
+      <a href="https://tiktok.com" target="_blank" class="social-btn" aria-label="TikTok">
+        <i class="fab fa-tiktok"></i>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    // Replace with your real photo URL or base64 string
+    document.getElementById('profilePic').src = "images/profile.jpg";
+
+    // Replace with your actual phone number
+    const phoneNumber = "+243831700110"; // ✅ Your real number here
+
+    function callNow() {
+      if (navigator.userAgent.match(/Android|iPhone|iPad|iPod/i)) {
+        window.location.href = `tel:${phoneNumber}`;
+      } else {
+        alert(`📞 Calling ${phoneNumber}... (On mobile, this will dial automatically)`);
+      }
+      console.log("Call initiated");
+    }
+
+    function sendMessage() {
+      if (navigator.userAgent.match(/Android|iPhone|iPad|iPod/i)) {
+        window.location.href = `sms:${phoneNumber}`;
+      } else {
+        alert(`💬 Sending message to ${phoneNumber}... (On mobile, opens SMS app)`);
+      }
+      console.log("Message initiated");
+    }
+
+    function sendEmail() {
+      const email = "abraham@lbkproduction.com";
+      window.location.href = `mailto:${email}?subject=Contact%20from%20Digital%20Card&body=Hello%20Abraham,`;
+      console.log("Email opened");
+    }
+
+    // NEW: Add to WhatsApp Contacts
+    function addToWhatsApp() {
+      const whatsappLink = `https://wa.me/${phoneNumber.replace('+', '')}`;
+      window.open(whatsappLink, '_blank');
+      console.log("Opening WhatsApp to add contact");
+    }
+
+    function scheduleMeeting() {
+      const meetingLink = "https://calendly.com/abrahamlbk/30min"; // Replace with your link
+      window.open(meetingLink, '_blank');
+      console.log("Meeting scheduled");
+    }
+
+    // Advanced animations and particle system
+    document.addEventListener('DOMContentLoaded', () => {
+      const card = document.querySelector('.card');
+      
+      // Enhanced entrance animation
+      card.style.opacity = '0';
+      card.style.transform = 'translateY(50px) rotateX(20deg)';
+      card.style.filter = 'blur(10px)';
+      
+      setTimeout(() => {
+        card.style.transition = 'all 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0) rotateX(0deg)';
+        card.style.filter = 'blur(0px)';
+      }, 500);
+
+      // Dynamic card glow effects
+      card.addEventListener('mouseenter', () => {
+        card.style.boxShadow = '0 20px 80px rgba(0, 212, 255, 0.4), 0 0 100px rgba(255, 0, 128, 0.3)';
+        card.style.transform = 'translateY(-10px) scale(1.02)';
+      });
+      
+      card.addEventListener('mouseleave', () => {
+        card.style.boxShadow = '0 0 30px rgba(0, 212, 255, 0.8), 0 0 60px rgba(255, 0, 128, 0.4)';
+        card.style.transform = 'translateY(0) scale(1)';
+      });
+
+      // Create floating particles
+      createParticles();
+    });
+
+    // Particle system
+    function createParticles() {
+      const particlesContainer = document.getElementById('particles');
+      const particleCount = 50;
+      
+      for (let i = 0; i < particleCount; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        
+        // Random positioning and timing
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.animationDelay = Math.random() * 20 + 's';
+        particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+        
+        // Random colors
+        const colors = ['var(--primary)', 'var(--secondary)', 'var(--accent)'];
+        particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+        
+        particlesContainer.appendChild(particle);
+      }
+    }
+  </script>
+</body>
+</html>
